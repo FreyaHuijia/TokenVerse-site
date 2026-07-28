@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ============================================================
+  JOURNAL POST TEMPLATE
+  To publish a new article:
+    1. Copy this file (e.g. journal-it-starts-here.html)
+    2. Edit the <title>, the .article-meta (date + tags),
+       .article-title, and .article-lead
+    3. Write the body inside <div class="article-body">
+    4. For each image, replace an .img-placeholder block with:
+         <figure class="article-figure">
+           <img src="assets/posts/your-image.jpg" alt="describe it">
+           <figcaption>Your caption</figcaption>
+         </figure>
+       (put image files in an assets/posts/ folder)
+    5. Point the matching entry in journal.html to your new file
+  ============================================================
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It starts here — Journal / TokenVerse</title>
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/mark.png" alt=""><span class="name">Ditto</span></a>
+    <nav class="nav-links" id="navlinks">
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="journal.html" class="active">Journal</a>
+      <a href="team.html">Team</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary try-btn" href="chat.html">Try Ditto <span>↗</span></a>
+      <button class="nav-toggle" id="navtoggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== ARTICLE HEADER ========== -->
+<article>
+<section class="article-hero">
+  <div class="wrap">
+    <p class="article-meta">
+      <span class="date">Month DD, YYYY</span>
+      <span class="tag">Origin</span>
+      <span class="tag">Devlog</span>
+    </p>
+    <h1 class="article-title">It starts here</h1>
+    <p class="article-lead">Where TokenVerse began — an earlier graduate project, and the first questions that grew into the game.</p>
+  </div>
+</section>
+
+<!-- ========== ARTICLE BODY ========== -->
+<div class="wrap">
+  <div class="article-body">
+    <a class="article-back" href="journal.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Journal
+    </a>
+
+    <p>Every project has a version zero — the rough, personal one that comes before there's a team or a plan. This is a note about that version: a solo graduate project of mine that asked a small question and wouldn't let it go. <strong>How do people actually picture what a generative AI is doing when they talk to it?</strong></p>
+
+    <p>Most of us meet these systems through a single text box. You type, something types back, and the machinery in between stays invisible. I kept wanting to make that machinery into a place — something you could walk into, operate, and misjudge, the way you misjudge a coworker you don't fully understand.</p>
+
+    <!-- IMAGE: replace this placeholder with a <figure> (see the comment at the top of this file) -->
+    <div class="img-placeholder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
+      Drop an image here → assets/posts/your-image.jpg
+    </div>
+
+    <h2>The first sketch</h2>
+    <p>The earliest prototype was almost embarrassingly literal: a room, a counter, and a stream of requests I had to sort by hand. It wasn't a game yet. But standing inside the metaphor did something that reading about it never had — it made the <strong>gap between the rules and the outcomes</strong> feel physical.</p>
+
+    <blockquote>You don't argue with a system you're standing inside. You just start noticing what it does to the people on the other side of the counter.</blockquote>
+
+    <p>That noticing is the whole seed of TokenVerse. The later chapters, the team, the departments — all of it grew out of trying to make that one feeling legible to someone else.</p>
+
+    <h2>What carried forward</h2>
+    <ul>
+      <li>The idea that <strong>you play as the system</strong>, not a user of it.</li>
+      <li>A workplace metaphor: requests as prompts, procedures as safety rules, outputs as things you hand back.</li>
+      <li>A refusal to explain the risk in a slide — you have to run into it.</li>
+    </ul>
+
+    <!-- Example of a real image figure (uncomment and point src at your file):
+    <figure class="article-figure">
+      <img src="assets/posts/early-prototype.jpg" alt="An early prototype screenshot">
+      <figcaption>The first playable build — one room, one counter.</figcaption>
+    </figure>
+    -->
+
+    <p>The next entry picks up where this one ends: the moment it stopped being a solo project and became a team.</p>
+
+    <hr class="article-divider">
+    <a class="article-back" href="journal.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Journal
+    </a>
+  </div>
+</div>
+</article>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <img src="assets/logo.png" alt="Ditto corporation">
+      <p class="note">Ditto is a fictional company. It exists only inside <strong>TokenVerse</strong>, an educational game about the risks of human–AI interaction.</p>
+    </div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html">The game</a></li><li><a href="journal.html">Journal</a></li></ul></div>
+    <div><h4>Research</h4><ul><li><a href="research.html#goals">Design goals</a></li><li><a href="research.html#objectives">Learning objectives</a></li><li><a href="research.html#publication">Publication</a></li><li><a href="team.html">Team</a></li></ul></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© 2026 Ditto corporation · a fiction by the TokenVerse team</span><img class="gt-logo" src="assets/gatech.png" alt="Georgia Institute of Technology"></div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
