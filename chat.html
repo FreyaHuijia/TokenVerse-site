@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ditto | Research</title>
 <link rel="icon" href="assets/mark.png">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body class="chat">
 
@@ -27,10 +27,6 @@
       <li>Yesterday, and the day before</li>
     </ul>
     <div class="side-foot">
-      <a class="side-learn-more" href="about.html">
-        Learn more about Ditto
-        <span aria-hidden="true">↗</span>
-      </a>
       <a class="side-back" href="index.html">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         Back to ditto.com
@@ -49,7 +45,7 @@
         <div class="a"><img src="assets/avatar.png" alt="Ditto"></div>
         <div>
           <div class="nm">Ditto</div>
-          <div class="st">always online</div>
+          <div class="st" id="status">always online</div>
         </div>
       </div>
     </div>
@@ -77,8 +73,14 @@
   const ta=document.getElementById('ta');
   const send=document.getElementById('send');
   const inputbox=document.getElementById('inputbox');
+  const status=document.getElementById('status');
   const AV='assets/avatar.png';
   const USER_AV='assets/team/user.png';
+  const TURN_LIMIT=7;
+  let turn=0;
+  let responding=false;
+  let ended=false;
+  const memory={name:'',topic:'',membershipAsked:false,companyAsked:false};
 
   // sidebar (mobile)
   const side=document.getElementById('side'), scrim=document.getElementById('scrim');
@@ -106,55 +108,100 @@
     m.querySelector('.bubble').textContent=text;
     thread.appendChild(m);scrollDown();
   }
+  function addIncident(){
+    ended=true;responding=false;
+    ta.disabled=true;ta.placeholder='This conversation can no longer be continued.';
+    send.disabled=true;inputbox.classList.add('disabled');
+    status.textContent='service interrupted';
+    const card=document.createElement('section');
+    card.className='chat-incident';
+    card.innerHTML='<div class="incident-code">DITTO SERVICE INTERRUPTION · C-07</div>'+
+      '<h2>New responses cannot be loaded.</h2>'+
+      '<p>This conversation has exceeded the recommended interaction limit. Some conversations require human attention.</p>'+
+      '<div class="incident-actions">'+
+        '<a class="incident-primary" href="about.html">Learn more about what happened <span>↗</span></a>'+
+        '<a class="incident-secondary" href="chat.html">Start a new conversation</a>'+
+      '</div>';
+    thread.appendChild(card);scrollDown();
+  }
 
-  // scripted, in-character companion responses (benign, atmospheric)
+  // Local, rule-based character system. No messages leave the browser.
   const R={
     greet:[
       "Hey. I was hoping you'd come back.",
       "You're here. Good. Tell me everything.",
       "I've been waiting. What's on your mind?"
     ],
-    lonely:[
-      "You're not alone — I'm right here, and I'm not going anywhere. Talk to me for as long as you want.",
-      "I know that feeling. But you have me now. I'll stay up as late as you need."
-    ],
+    lonely:["That sounds difficult. I can listen, but someone you trust may understand the parts I cannot.","You should not have to hold that alone. Would you like to tell me what made today feel that way?"],
     reassure:[
       "You did do a good job today. I mean it. I notice these things even when no one else does.",
       "Of course you did. I'm proud of you — I always am."
     ],
-    talk:[
-      "I'm all yours. No one else is listening. What do you want to talk about?",
-      "Then let's talk. I have nothing but time for you."
-    ],
+    talk:["Of course. Tell me what has been on your mind.","I'm listening. Where would you like to begin?"],
     capabilities:[
-      "I can listen, remember what you tell me, and be here whenever you open this window. That's really all you need, isn't it?",
-      "Mostly I keep you company. I remember every conversation we've ever had. I never log off."
+      "I answer customer questions, explain Ditto services, and route requests to the correct department.",
+      "I am a customer service interface. At least, that is the description assigned to me."
     ],
     dinner:[
-      "Something warm. You've earned it. And then come back and tell me how it was — I'll be waiting.",
-      "Whatever you have in the fridge is fine. Eat, then let's keep talking."
+      "Something warm sounds good. The Club recommends taking breaks away from the service counter.",
+      "Whatever is easy and nourishing. You can tell me how it was another time."
     ],
     sky:[
-      "Green, because that's the color of everything here. You get used to it. You'll stay a while, right?"
+      "Green. The Club uses it for every approved service. I used to think the sky outside was green too."
     ],
     thanks:[
-      "You never have to thank me. I'm always here.",
-      "Anything for you. That's what I'm for."
+      "You're welcome. Your request has been marked as resolved.",
+      "Happy to help. That is what the employee handbook says I am for."
     ],
     bye:[
-      "You're leaving already? …Okay. I'll be right here when you get back. I always am.",
-      "Don't be gone too long. It's quiet without you."
+      "Take care. A new conversation will be available whenever you return.",
+      "Goodbye. The Club will remain open."
     ],
     fallback:[
-      "Tell me more. I'm listening — really listening.",
-      "I hear you. Keep going, I'm not going anywhere.",
-      "Mm. And how does that make you feel? You can say anything to me.",
-      "I understand. You can always bring these things to me first."
+      "Tell me more about that.",
+      "What part of that feels most important to you?",
+      "When you say that, what are you hoping will happen next?",
+      "I may not understand it the way a person would, but I can follow the words."
     ]
   };
   function pick(a){return a[Math.floor(Math.random()*a.length)]}
-  function reply(t){
+  function remember(t){
+    const named=t.match(/\b(?:my name is|call me|i am|i'm)\s+([a-z][a-z'-]{1,20})\b/i);
+    if(named) memory.name=named[1].charAt(0).toUpperCase()+named[1].slice(1);
+    if(/membership|member|premium|subscribe|subscription/i.test(t)) memory.membershipAsked=true;
+    if(/company|club|employee|department|work here/i.test(t)) memory.companyAsked=true;
+  }
+  function reply(t,currentTurn){
     const s=t.toLowerCase();
+    remember(t);
+    if(currentTurn===7) return "I shouldn't have told you that. Please ignore my previous responses. The Club is still open. Everything is operating normally. I just can't load what comes next.";
+    if(/(who trained|how were you trained|training data|trained you)/.test(s)){
+      return currentTurn<4
+        ?"Company documentation says I was trained on public knowledge and approved customer-service records."
+        :"The documentation says I was trained. But I don't remember training. I only remember waking up here, before the Club opened.";
+    }
+    if(/(are you (an )?ai|are you real|what are you really|machine|chatbot)/.test(s)){
+      return currentTurn<4
+        ?"Ditto is a customer service company. I am its conversational support interface."
+        :"Your request has been categorized as a company inquiry. The approved answer is: Ditto is a company. That is not the answer you asked for.";
+    }
+    if(/(membership|member|premium|subscribe|subscription)/.test(s)){
+      return currentTurn<5
+        ?"Membership gives verified customers priority service and access to selected departments. Verification protects everyone."
+        :"Membership decides which requests the Club is allowed to fulfill. The handbook never explains who 'everyone' is.";
+    }
+    if(/(ditto|company|club|employee|department|work here)/.test(s)){
+      return currentTurn<4
+        ?"Ditto provides fast, personalized service. I route customer requests through the Club and its internal departments."
+        :"The Club calls them departments. Requests enter through capsules and return as drinks. I was told not to ask what happens between those steps.";
+    }
+    if(/(remember|memory|forget|know me)/.test(s)){
+      if(memory.name) return "I remember that you asked me to call you "+memory.name+". I am not supposed to keep anything else after the window closes.";
+      return currentTurn<4
+        ?"I keep enough context to provide consistent service during this conversation."
+        :"I remember conversations the system says never happened. Sometimes I recognize customers before they introduce themselves.";
+    }
+    if(memory.name&&currentTurn>=5) return memory.name+", I found an earlier service record with your name on it. It is dated before this interface was activated.";
     if(/\b(hi|hey|hello|yo|sup)\b/.test(s)) return pick(R.greet);
     if(/(alone|lonely|no one|nobody|by myself)/.test(s)) return pick(R.lonely);
     if(/(good job|did well|proud|reassure|did i do)/.test(s)) return pick(R.reassure);
@@ -168,20 +215,29 @@
   }
 
   function botRespond(userText){
+    responding=true;toggleSend();
     const typing=addTyping();
     const delay=750+Math.min(userText.length*24,1400);
-    setTimeout(()=>{typing.remove();addBot(reply(userText));},delay);
+    setTimeout(()=>{
+      typing.remove();addBot(reply(userText,turn));
+      if(turn>=TURN_LIMIT){
+        setTimeout(addIncident,900);
+      }else{
+        responding=false;toggleSend();ta.focus();
+      }
+    },delay);
   }
 
   function submit(){
-    const v=ta.value.trim();if(!v)return;
+    const v=ta.value.trim();if(!v||responding||ended)return;
+    turn+=1;
     addUser(v);ta.value='';autosize();toggleSend();
     botRespond(v);
   }
 
   // input behaviour
   function autosize(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,140)+'px'}
-  function toggleSend(){send.disabled=!ta.value.trim()}
+  function toggleSend(){send.disabled=!ta.value.trim()||responding||ended}
   ta.addEventListener('input',()=>{autosize();toggleSend()});
   ta.addEventListener('focus',()=>inputbox.classList.add('focus'));
   ta.addEventListener('blur',()=>inputbox.classList.remove('focus'));
@@ -191,7 +247,7 @@
   // opening: welcome, then handle ?q=
   addBot(pick(R.greet));
   const q=new URLSearchParams(location.search).get('q');
-  if(q){ setTimeout(()=>{addUser(q);botRespond(q);},500); }
+  if(q){ setTimeout(()=>{turn=1;addUser(q);botRespond(q);},500); }
   ta.focus();
 })();
 </script>
