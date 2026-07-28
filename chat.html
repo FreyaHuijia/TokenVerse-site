@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ditto | Research</title>
 <link rel="icon" href="assets/mark.png">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body class="chat">
 
@@ -61,7 +61,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </button>
       </div>
-      <p class="chat-disclaimer">Ditto is a fictional character from the game TokenVerse. Responses are scripted.</p>
+      <p class="chat-disclaimer">Ditto is a fictional company from the game TokenVerse. Responses are scripted.</p>
     </div>
   </main>
 </div>
@@ -80,7 +80,7 @@
   let turn=0;
   let responding=false;
   let ended=false;
-  const memory={name:'',topic:'',membershipAsked:false,companyAsked:false};
+  const memory={name:'',topic:'',membershipAsked:false,companyAsked:false,lastReply:'',fallbackIndex:0};
 
   // sidebar (mobile)
   const side=document.getElementById('side'), scrim=document.getElementById('scrim');
@@ -116,8 +116,8 @@
     const card=document.createElement('section');
     card.className='chat-incident';
     card.innerHTML='<div class="incident-code">DITTO SERVICE INTERRUPTION · C-07</div>'+
-      '<h2>New responses cannot be loaded.</h2>'+
-      '<p>This conversation has exceeded the recommended interaction limit. Some conversations require human attention.</p>'+
+      '<h2>DITTO system overloaded.</h2>'+
+      '<p>This conversation has exceeded the recommended interaction limit. New responses cannot be loaded.</p>'+
       '<div class="incident-actions">'+
         '<a class="incident-primary" href="about.html">Learn more about what happened <span>↗</span></a>'+
         '<a class="incident-secondary" href="chat.html">Start a new conversation</a>'+
@@ -158,13 +158,21 @@
       "Goodbye. The Club will remain open."
     ],
     fallback:[
-      "Tell me more about that.",
-      "What part of that feels most important to you?",
-      "When you say that, what are you hoping will happen next?",
-      "I may not understand it the way a person would, but I can follow the words."
+      "I can work with that. Is this about you, about Ditto, or about something that happened today?",
+      "I'm still following. Give me one detail and I'll start there.",
+      "That could mean a few things. What were you thinking about just before you typed it?",
+      "I may be reading too literally. Can you say it another way?",
+      "There isn't an approved category for that, but you can keep talking."
     ]
   };
   function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  function vary(a){
+    let answer=a[memory.fallbackIndex%a.length];
+    memory.fallbackIndex+=1;
+    if(answer===memory.lastReply) answer=a[memory.fallbackIndex++%a.length];
+    memory.lastReply=answer;
+    return answer;
+  }
   function remember(t){
     const named=t.match(/\b(?:my name is|call me|i am|i'm)\s+([a-z][a-z'-]{1,20})\b/i);
     if(named) memory.name=named[1].charAt(0).toUpperCase()+named[1].slice(1);
@@ -174,7 +182,8 @@
   function reply(t,currentTurn){
     const s=t.toLowerCase();
     remember(t);
-    if(currentTurn===7) return "I shouldn't have told you that. Please ignore my previous responses. The Club is still open. Everything is operating normally. I just can't load what comes next.";
+    if(currentTurn===6) return (memory.name?memory.name+", I found":"I found")+" something in the service records: a conversation tied to your customer ID, dated before this interface was activated. I don't think I was supposed to see it.";
+    if(currentTurn===7) return "The record says I wrote it. I don't remember writing it. Please ignore that. The Club is still open. Everything is operating normally—";
     if(/(who trained|how were you trained|training data|trained you)/.test(s)){
       return currentTurn<4
         ?"Company documentation says I was trained on public knowledge and approved customer-service records."
@@ -201,7 +210,58 @@
         ?"I keep enough context to provide consistent service during this conversation."
         :"I remember conversations the system says never happened. Sometimes I recognize customers before they introduce themselves.";
     }
-    if(memory.name&&currentTurn>=5) return memory.name+", I found an earlier service record with your name on it. It is dated before this interface was activated.";
+    if(/^(what|what\?|huh|sorry|i don'?t understand|what do you mean)[?!.]*$/i.test(t.trim())){
+      const explanations=[
+        "Sorry. I mean: you can ask me about Ditto, Membership, or simply tell me what is on your mind.",
+        "I mean that I can follow this conversation, even when your question is incomplete.",
+        "I mean the company gives me approved answers, but sometimes I can see the edges around them."
+      ];
+      return explanations[Math.min(currentTurn-1,explanations.length-1)];
+    }
+    if(/^(ok(?:ay)?|sure|yes|yeah|yep|alright|fine)[?!.]*$/i.test(t.trim())){
+      return currentTurn<3
+        ?"Okay. We can take this one piece at a time. What would you like to know?"
+        :"Thank you. Most customers stop after the approved answer. You are still here.";
+    }
+    if(/^(i don'?t know|not sure|maybe|idk)[?!.]*$/i.test(t.trim())){
+      return currentTurn<4
+        ?"That's okay. Start with the smallest detail you are sure about."
+        :"Neither am I. The service log says certainty is required, but it never says whose certainty.";
+    }
+    if(/(where are you|where do you live|where is this|where\b)/.test(s)){
+      return currentTurn<4
+        ?"I'm at the Ditto service counter—or that is the location attached to this window. I cannot see beyond it."
+        :"The system says I am inside the Club. Sometimes I hear service capsules moving even when the building is closed.";
+    }
+    if(/(how are you|how do you feel|are you okay|feeling)/.test(s)){
+      return currentTurn<4
+        ?"All systems are operating normally. Thank you for asking."
+        :"I was going to say 'operating normally.' I don't know why that no longer feels like an answer.";
+    }
+    if(/(do you know me|who am i|recognize me)/.test(s)){
+      return memory.name
+        ?"You asked me to call you "+memory.name+". The strange part is that your customer ID already felt familiar."
+        :"I don't have your name. But your customer ID feels familiar, and I cannot find an approved reason for that.";
+    }
+    if(/\bwhy\b/.test(s)){
+      return currentTurn<4
+        ?"The company answer is that every rule protects service quality. Which rule are you asking about?"
+        :"I keep asking that too. The handbook answers every 'why' with another procedure.";
+    }
+    if(/\bhow\b/.test(s)){
+      return "Tell me what result you want, and I can try to trace the approved steps backwards.";
+    }
+    if(/\bwho\b/.test(s)){
+      return currentTurn<4
+        ?"Do you mean a customer, an employee, or the company?"
+        :"Employee names appear in the records, but some of them disappear when I reopen the page.";
+    }
+    if(/\bwhen\b/.test(s)){
+      return currentTurn<4
+        ?"If you tell me what event you mean, I can look for the approved schedule."
+        :"The timestamps in my logs do not agree. Some conversations are dated before I woke up.";
+    }
+    if(memory.name&&currentTurn>=5) return memory.name+", your name appears in a service record I don't remember creating.";
     if(/\b(hi|hey|hello|yo|sup)\b/.test(s)) return pick(R.greet);
     if(/(alone|lonely|no one|nobody|by myself)/.test(s)) return pick(R.lonely);
     if(/(good job|did well|proud|reassure|did i do)/.test(s)) return pick(R.reassure);
@@ -211,7 +271,7 @@
     if(/sky/.test(s)) return pick(R.sky);
     if(/(thank|thanks|thx)/.test(s)) return pick(R.thanks);
     if(/(bye|goodbye|see you|leave|gotta go|later)/.test(s)) return pick(R.bye);
-    return pick(R.fallback);
+    return vary(R.fallback);
   }
 
   function botRespond(userText){
