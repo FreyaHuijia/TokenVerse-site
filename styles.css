@@ -539,9 +539,15 @@ body.chat{overflow:hidden}
 .hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
 .hist li{padding:9px 10px;border-radius:9px;color:var(--muted);font-size:13.5px;cursor:default;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.2s}
 .hist li:hover{background:rgba(255,255,255,.03);color:#c7cdc7}
-.side-foot{margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--line)}
-.side-foot a{color:var(--faint);font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:color .2s}
-.side-foot a:hover{color:var(--ditto)}
+.side-foot{margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.side-foot a{font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:.2s}
+.side-foot .side-learn-more{
+  justify-content:space-between;width:100%;padding:12px 14px;border-radius:11px;
+  background:var(--ditto);color:#04120a;font-weight:700;box-shadow:0 0 22px rgba(23,224,72,.2);
+}
+.side-foot .side-learn-more:hover{color:#04120a;background:#35ee62;transform:translateY(-1px)}
+.side-foot .side-back{color:var(--faint)}
+.side-foot .side-back:hover{color:var(--ditto)}
 
 .chat-main{flex:1;display:flex;flex-direction:column;min-width:0}
 .chat-top{
@@ -566,9 +572,9 @@ body.chat{overflow:hidden}
 .bubble{
   padding:13px 17px;border-radius:16px;font-size:15.5px;line-height:1.62;max-width:min(560px,78%);
 }
-.msg.assistant .bubble{background:var(--surface);border:1px solid var(--line);border-top-left-radius:5px;color:#e6eae6}
+.msg.assistant .bubble{background:var(--ditto);border:1px solid var(--ditto);border-top-left-radius:5px;color:#04120a;font-weight:450}
 .msg.user{flex-direction:row-reverse}
-.msg.user .bubble{background:var(--ditto);color:#04120a;border-top-right-radius:5px;font-weight:450}
+.msg.user .bubble{background:var(--surface);border:1px solid var(--line);color:#e6eae6;border-top-right-radius:5px}
 .msg.user .av{background:var(--surface-2);display:grid;place-items:center}
 .msg.user .av svg{width:18px;height:18px;stroke:var(--muted)}
 .msg.user .av img{width:100%;height:100%;object-fit:cover}
