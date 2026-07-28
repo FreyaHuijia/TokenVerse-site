@@ -571,6 +571,7 @@ body.chat{overflow:hidden}
 .msg.user .bubble{background:var(--ditto);color:#04120a;border-top-right-radius:5px;font-weight:450}
 .msg.user .av{background:var(--surface-2);display:grid;place-items:center}
 .msg.user .av svg{width:18px;height:18px;stroke:var(--muted)}
+.msg.user .av img{width:100%;height:100%;object-fit:cover}
 
 .typing{display:flex;gap:5px;padding:16px 18px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1.3s infinite ease-in-out}
