@@ -20,7 +20,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ditto | Research</title>
+<title>Building the AI Company | TokenVerse Journal</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -47,12 +47,12 @@
 <section class="article-hero">
   <div class="wrap">
     <p class="article-meta">
-      <span class="date">Month DD, YYYY</span>
-      <span class="tag">Origin</span>
-      <span class="tag">Devlog</span>
+      <span class="date">April 25, 2025</span>
+      <span class="tag">Huijia Huang</span>
+      <span class="tag">Research</span>
     </p>
-    <h1 class="article-title">It starts here</h1>
-    <p class="article-lead">Where TokenVerse began — an earlier graduate project, and the first questions that grew into the game.</p>
+    <h1 class="article-title">Building the AI Company</h1>
+    <p class="article-lead">Every game starts with an experiment.</p>
   </div>
 </section>
 
@@ -64,38 +64,65 @@
       Back to Journal
     </a>
 
-    <p>Every project has a version zero — the rough, personal one that comes before there's a team or a plan. This is a note about that version: a solo graduate project of mine that asked a small question and wouldn't let it go. <strong>How do people actually picture what a generative AI is doing when they talk to it?</strong></p>
+    <p>For TokenVerse, that experiment was a simple web prototype designed to test one idea:</p>
 
-    <p>Most of us meet these systems through a single text box. You type, something types back, and the machinery in between stays invisible. I kept wanting to make that machinery into a place — something you could walk into, operate, and misjudge, the way you misjudge a coworker you don't fully understand.</p>
+    <p><strong>Could an AI system be understood as a workplace?</strong></p>
 
-    <!-- IMAGE: replace this placeholder with a <figure> (see the comment at the top of this file) -->
-    <div class="img-placeholder">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg>
-      Drop an image here → assets/posts/your-image.jpg
+    <p>The first prototype placed players behind the front desk of a fictional AI company. Incoming user requests arrived one after another, and players decided which department should handle them. It was a quick way to test whether turning invisible AI processes into workplace tasks could make them easier to understand.</p>
+
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/N1bolH-K6KI" title="The first TokenVerse web prototype" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
 
-    <h2>The first sketch</h2>
-    <p>The earliest prototype was almost embarrassingly literal: a room, a counter, and a stream of requests I had to sort by hand. It wasn't a game yet. But standing inside the metaphor did something that reading about it never had — it made the <strong>gap between the rules and the outcomes</strong> feel physical.</p>
+    <h2>Learning from the first prototype</h2>
+    <p>The prototype successfully answered one question: the workplace metaphor was intuitive. Players quickly understood the idea of becoming an employee inside an AI company instead of simply chatting with an AI assistant.</p>
 
-    <blockquote>You don't argue with a system you're standing inside. You just start noticing what it does to the people on the other side of the counter.</blockquote>
+    <p>However, it also exposed an important design problem.</p>
 
-    <p>That noticing is the whole seed of TokenVerse. The later chapters, the team, the departments — all of it grew out of trying to make that one feeling legible to someone else.</p>
+    <p>The departments in the prototype were organized around task categories, assuming that different kinds of requests were handled by different parts of the model. After studying GPT architecture in much greater depth, I realized this wasn't an accurate representation of how modern large language models actually operate.</p>
 
-    <h2>What carried forward</h2>
+    <p>Instead of discarding the metaphor, I redesigned it.</p>
+
+    <h2>Designing the AI Company</h2>
+    <p>Rather than organizing the company around user tasks, I began mapping the actual workflow of a large language model into a fictional organization.</p>
+
+    <p>Core components such as input processing, tokenization, embeddings, transformers, decoding, safety systems, and response generation became departments inside the company. Each department represented a real stage in the model's pipeline while remaining understandable through gameplay.</p>
+
+    <p>This mapping became the foundation of TokenVerse.</p>
+
+    <figure class="article-figure article-figure--wide">
+      <img src="assets/posts/gpt-company-mapping.png" alt="Diagram mapping GPT processing stages to departments in the fictional AI company">
+      <figcaption>The GPT-to-company mapping that became the foundation of TokenVerse.</figcaption>
+    </figure>
+
+    <h2>From diagrams to a place you could explore</h2>
+    <p>Once the company structure was defined, the next challenge was giving it a physical form.</p>
+
+    <p>Instead of explaining GPT through static diagrams, I wanted players to explore the system as if they were walking through a workplace. Different departments occupied different spaces, NPC employees represented internal AI components, and progression through the building mirrored the flow of information inside a language model.</p>
+
+    <p>This became the first 3D prototype of TokenVerse.</p>
+
+    <p>It introduced many ideas that still exist today:</p>
+
     <ul>
-      <li>The idea that <strong>you play as the system</strong>, not a user of it.</li>
-      <li>A workplace metaphor: requests as prompts, procedures as safety rules, outputs as things you hand back.</li>
-      <li>A refusal to explain the risk in a slide — you have to run into it.</li>
+      <li>A fully explorable AI company</li>
+      <li>Employees representing different AI functions</li>
+      <li>Interactive mini-games connected to AI concepts</li>
+      <li>Progression through different departments as players learn more about the system</li>
     </ul>
 
-    <!-- Example of a real image figure (uncomment and point src at your file):
-    <figure class="article-figure">
-      <img src="assets/posts/early-prototype.jpg" alt="An early prototype screenshot">
-      <figcaption>The first playable build — one room, one counter.</figcaption>
-    </figure>
-    -->
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/y3RxjJiV934" title="The first 3D TokenVerse prototype" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
 
-    <p>The next entry picks up where this one ends: the moment it stopped being a solo project and became a team.</p>
+    <h2>Looking ahead</h2>
+    <p>The prototype was still far from the game TokenVerse is today.</p>
+
+    <p>Many mechanics would later change, new chapters would be added, and the learning goals would evolve. But the central idea remained the same:</p>
+
+    <p><strong>Understanding AI by stepping inside the system instead of looking at it from the outside.</strong></p>
+
+    <p>The next chapter of the project would move beyond a single prototype and begin transforming this design framework into a much larger educational game.</p>
 
     <hr class="article-divider">
     <a class="article-back" href="journal.html">
