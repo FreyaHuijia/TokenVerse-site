@@ -163,9 +163,8 @@ img{max-width:100%;display:block}
   font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;
   text-align:center;margin:0 0 40px;
 }
-.card-grid{display:grid;grid-template-columns:2.1fr 1fr;gap:20px;align-items:stretch}
+.card-grid{display:grid;grid-template-columns:2.1fr 1fr;gap:20px;align-items:start}
 .nav-card-stack{display:flex;flex-direction:column;gap:18px}
-.nav-card-stack .nav-card{flex:1;display:flex;flex-direction:column}
 .nav-card{
   display:block;border:1px solid var(--line);border-radius:14px;
   padding:0;background:var(--surface);overflow:hidden;
@@ -178,16 +177,11 @@ img{max-width:100%;display:block}
 }
 .nav-card:active{transform:translateY(-4px) scale(1.005)}
 
-/* small mono tag labels, cyberpunk-style module header */
-.nav-card-tagrow{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:16px 18px 12px;
-}
+/* small mono corner tag labels */
 .nav-card-tag{
   font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ditto);
 }
-.nav-card-tag--muted{color:var(--faint)}
 .nav-card-tag--corner{
   position:absolute;top:12px;right:14px;z-index:2;
   color:#fff;background:rgba(11,10,26,.55);backdrop-filter:blur(3px);
@@ -208,28 +202,10 @@ img{max-width:100%;display:block}
 }
 .nav-card:hover .nav-card-img img{transform:scale(1.09);filter:saturate(1.05) brightness(1.02)}
 
-/* the big framed feature card */
-.nav-card--big{display:flex;flex-direction:column;height:100%}
-.nav-card--big .nav-card-img{flex:1;aspect-ratio:auto}
-.nav-card-img--framed{
-  margin:0 18px;border-radius:10px;
-  border:2px solid var(--ditto);
-  box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 28px rgba(23,224,72,.12);
-}
-.nav-card-overlay{
-  position:absolute;left:0;right:0;bottom:0;z-index:2;
-  padding:40px 20px 18px;
-  background:linear-gradient(0deg,rgba(4,4,10,.88) 0%,rgba(4,4,10,.55) 55%,transparent 100%);
-}
-.nav-card--big .nav-card-overlay h3{
-  padding:0;margin:0;color:var(--text);
-  font-family:var(--font-display);font-weight:700;
-  font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em;text-transform:uppercase;
-}
-.nav-card--big .nav-card-overlay h3::after{display:none}
-.nav-card.nav-card--big > p{padding:16px 20px 22px;margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+/* the big card's image keeps its own source aspect ratio instead of the 16/10 crop */
+.nav-card-img--about{aspect-ratio:1459/800}
 
-/* small stacked cards */
+/* card text */
 .nav-card h3{
   font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.005em;
   margin:16px 0 0;padding:0 18px;transition:color .3s;text-transform:uppercase;
@@ -337,6 +313,14 @@ img{max-width:100%;display:block}
 .goal .n{font-family:var(--font-mono);color:var(--ditto);font-size:13px;letter-spacing:.08em}
 .goal h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:12px 0 10px}
 .goal p{color:var(--muted);font-size:15px;margin:0}
+.goal p a{color:var(--ditto);text-decoration:underline;text-underline-offset:2px}
+.goal p a:hover{color:var(--ditto-bright)}
+
+/* full-width image at the top of a content page */
+.page-top-image{
+  width:100%;max-height:440px;object-fit:cover;display:block;
+  border-radius:18px;border:1px solid var(--line);
+}
 
 /* learning objectives table */
 .lo-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
@@ -505,13 +489,10 @@ img{max-width:100%;display:block}
   .lo-table tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px}
   .lo-table td{border:0;padding:8px 16px}
   .card-grid{grid-template-columns:1fr}
-  .nav-card-stack{flex-direction:row}
-  .nav-card--big .nav-card-img{aspect-ratio:16/9}
 }
 @media(max-width:520px){
   .wrap{padding:0 18px}
   .team-grid{grid-template-columns:1fr}
-  .nav-card-stack{flex-direction:column}
 }
 
 @media(prefers-reduced-motion:reduce){
