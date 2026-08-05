@@ -107,7 +107,8 @@ img{max-width:100%;display:block}
 
 .btn{
   font-family:var(--font-body);font-weight:500;font-size:14px;
-  border-radius:999px;padding:9px 18px;cursor:pointer;
+  border-radius:0;padding:9px 20px;cursor:pointer;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
   border:1px solid var(--line-2);background:transparent;color:var(--text);
   transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;
 }
@@ -171,8 +172,9 @@ img{max-width:100%;display:block}
   font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;
   text-align:center;margin:0 0 40px;
 }
-.card-grid{display:grid;grid-template-columns:2.1fr 1fr;gap:20px;align-items:start}
-.nav-card-stack{display:flex;flex-direction:column;gap:18px}
+.card-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.nav-card-stack{display:flex;flex-direction:row;gap:20px}
+.nav-card-stack .nav-card{flex:1;min-width:0}
 .nav-card{
   display:block;border:1px solid var(--line);border-radius:14px;
   padding:0;background:var(--surface);overflow:hidden;
@@ -308,7 +310,8 @@ img{max-width:100%;display:block}
 .section .wrap{max-width:1000px}
 .section h2{font-family:var(--font-display);font-weight:600;font-size:32px;letter-spacing:-.02em;margin:0 0 6px}
 .section .sub{color:var(--muted);margin:0 0 30px;max-width:640px}
-.prose p{color:#cdd2cd;font-size:16.5px;line-height:1.75;margin:0 0 18px;max-width:720px}
+.prose{max-width:720px;margin:0 auto}
+.prose p{color:#cdd2cd;font-size:16.5px;line-height:1.75;margin:0 0 18px}
 .prose strong{color:var(--text);font-weight:600}
 .prose a{color:var(--ditto);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .prose a:hover{color:var(--ditto-bright)}
@@ -327,15 +330,16 @@ img{max-width:100%;display:block}
 .goal p a{color:var(--ditto);text-decoration:underline;text-underline-offset:2px}
 .goal p a:hover{color:var(--ditto-bright)}
 
-/* full-bleed banner image sitting under a page-hero title, same fixed
-   height on every page so the format stays consistent site-wide */
-.page-banner{width:100%;height:380px;overflow:hidden;position:relative}
-.page-banner img{width:100%;height:100%;object-fit:cover;display:block}
-.page-banner::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(11,10,26,.05) 0%,rgba(11,10,26,.35) 100%);
+/* page-hero with a full-bleed photo behind the title, instead of a
+   separate strip — same treatment on About/Research/News */
+.page-hero--media{min-height:420px;display:flex;align-items:flex-end}
+.page-hero--media::before{display:none}
+.page-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.page-hero--media::after{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg,rgba(11,10,26,.3) 0%,rgba(11,10,26,.6) 55%,var(--bg) 100%);
 }
-@media(max-width:640px){.page-banner{height:220px}}
+@media(max-width:640px){.page-hero--media{min-height:280px}}
 
 /* learning objectives table */
 .lo-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
@@ -503,11 +507,11 @@ img{max-width:100%;display:block}
   .lo-table,.lo-table tbody,.lo-table tr,.lo-table td{display:block;width:100%}
   .lo-table tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px}
   .lo-table td{border:0;padding:8px 16px}
-  .card-grid{grid-template-columns:1fr}
 }
 @media(max-width:520px){
   .wrap{padding:0 18px}
   .team-grid{grid-template-columns:1fr}
+  .nav-card-stack{flex-direction:column}
 }
 
 @media(prefers-reduced-motion:reduce){
